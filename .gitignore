@@ -13,4 +13,5 @@
 *.egg
 **/*.egg-info/**
 logs
-dataset/toleranceopen3d_data/
+dataset/tolerance
+open3d_data/
