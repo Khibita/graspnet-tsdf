@@ -19,6 +19,41 @@ sys.path.append(os.path.join(ROOT_DIR, 'utils'))
 from data_utils import CameraInfo, transform_point_cloud, create_point_cloud_from_depth_image,\
                             get_workspace_mask, remove_invisible_grasp_points
 
+def _first_existing(cands):
+    for c in cands:
+        if os.path.exists(c):
+            return c
+    return None
+
+
+def find_scene_dir(root, scene, camera=None):
+    """ Localiza la carpeta de una escena sea cual sea la organización de `root`:
+        root/scenes/scene_XXXX, root/scene_XXXX (escenas 0-99 sueltas) o root/<carpeta>/scene_XXXX
+        (train_1, train_4, test_seen, test_novel, ...). Devuelve la ruta de la escena o None.
+        Solo vale una carpeta que contenga datos de cámara (kinect/realsense): así no se confunde
+        con collision_label/scene_XXXX, que tiene el mismo nombre. """
+    cands = [os.path.join(root, 'scenes', scene), os.path.join(root, scene)]
+    try:
+        subs = sorted(d for d in os.listdir(root) if os.path.isdir(os.path.join(root, d)))
+    except OSError:
+        subs = []
+    for d in subs:
+        cands.append(os.path.join(root, d, scene))
+        cands.append(os.path.join(root, d, 'scenes', scene))
+    cams = [camera] if camera else ['kinect', 'realsense']
+    return _first_existing([c for c in cands if any(os.path.isdir(os.path.join(c, k)) for k in cams)])
+
+
+def find_collision_file(root, scene):
+    return _first_existing([os.path.join(root, 'collision_label', scene, 'collision_labels.npz'),
+                            os.path.join(root, 'collision_label', 'collision_label', scene, 'collision_labels.npz')])
+
+
+def find_grasp_label(root, name):
+    return _first_existing([os.path.join(root, 'grasp_label', name),
+                            os.path.join(root, 'grasp_label', 'grasp_label', name)])
+
+
 class GraspNetDataset(Dataset):
     def __init__(self, root, valid_obj_idxs, grasp_labels, camera='kinect', split='train', num_points=20000,
                  remove_outlier=False, remove_invisible=True, augment=False, load_label=True):
@@ -53,19 +88,27 @@ class GraspNetDataset(Dataset):
         self.metapath = []
         self.scenename = []
         self.frameid = []
+        self.scene_dirs = {}
         for x in tqdm(self.sceneIds, desc = 'Loading data path and collision labels...'):
+            sdir = find_scene_dir(root, x.strip(), camera)
+            assert sdir is not None, 'no se encuentra %s dentro de %s' % (x, root)
+            self.scene_dirs[x.strip()] = sdir
             for img_num in range(256):
-                self.colorpath.append(os.path.join(root, 'scenes', x, camera, 'rgb', str(img_num).zfill(4)+'.png'))
-                self.depthpath.append(os.path.join(root, 'scenes', x, camera, 'depth', str(img_num).zfill(4)+'.png'))
-                self.labelpath.append(os.path.join(root, 'scenes', x, camera, 'label', str(img_num).zfill(4)+'.png'))
-                self.metapath.append(os.path.join(root, 'scenes', x, camera, 'meta', str(img_num).zfill(4)+'.mat'))
+                self.colorpath.append(os.path.join(sdir, camera, 'rgb', str(img_num).zfill(4)+'.png'))
+                self.depthpath.append(os.path.join(sdir, camera, 'depth', str(img_num).zfill(4)+'.png'))
+                self.labelpath.append(os.path.join(sdir, camera, 'label', str(img_num).zfill(4)+'.png'))
+                self.metapath.append(os.path.join(sdir, camera, 'meta', str(img_num).zfill(4)+'.mat'))
                 self.scenename.append(x.strip())
                 self.frameid.append(img_num)
             if self.load_label:
-                collision_labels = np.load(os.path.join(root, 'collision_label', x.strip(),  'collision_labels.npz'))
+                cfile = find_collision_file(root, x.strip())
+                assert cfile is not None, 'no hay collision_labels de %s en %s' % (x, root)
+                collision_labels = np.load(cfile)
                 self.collision_labels[x.strip()] = {}
                 for i in range(len(collision_labels)):
-                    self.collision_labels[x.strip()][i] = collision_labels['arr_{}'.format(i)]
+                    # (Np,V,A,D) bool -> (Np, V*A*D/8) uint8: 8x menos RAM (se desempaqueta al usarlo)
+                    arr = collision_labels['arr_{}'.format(i)]
+                    self.collision_labels[x.strip()][i] = np.packbits(arr.reshape(len(arr), -1), axis=1)
 
     def scene_list(self):
         return self.scenename
@@ -122,8 +165,8 @@ class GraspNetDataset(Dataset):
         depth_mask = (depth > 0)
         seg_mask = (seg > 0)
         if self.remove_outlier:
-            camera_poses = np.load(os.path.join(self.root, 'scenes', scene, self.camera, 'camera_poses.npy'))
-            align_mat = np.load(os.path.join(self.root, 'scenes', scene, self.camera, 'cam0_wrt_table.npy'))
+            camera_poses = np.load(os.path.join(self.scene_dirs[scene], self.camera, 'camera_poses.npy'))
+            align_mat = np.load(os.path.join(self.scene_dirs[scene], self.camera, 'cam0_wrt_table.npy'))
             trans = np.dot(align_mat, camera_poses[self.frameid[index]])
             workspace_mask = get_workspace_mask(cloud, seg, trans=trans, organized=True, outlier=0.02)
             mask = (depth_mask & workspace_mask)
@@ -174,8 +217,8 @@ class GraspNetDataset(Dataset):
         depth_mask = (depth > 0)
         seg_mask = (seg > 0)
         if self.remove_outlier:
-            camera_poses = np.load(os.path.join(self.root, 'scenes', scene, self.camera, 'camera_poses.npy'))
-            align_mat = np.load(os.path.join(self.root, 'scenes', scene, self.camera, 'cam0_wrt_table.npy'))
+            camera_poses = np.load(os.path.join(self.scene_dirs[scene], self.camera, 'camera_poses.npy'))
+            align_mat = np.load(os.path.join(self.scene_dirs[scene], self.camera, 'cam0_wrt_table.npy'))
             trans = np.dot(align_mat, camera_poses[self.frameid[index]])
             workspace_mask = get_workspace_mask(cloud, seg, trans=trans, organized=True, outlier=0.02)
             mask = (depth_mask & workspace_mask)
@@ -210,21 +253,23 @@ class GraspNetDataset(Dataset):
                 continue
             object_poses_list.append(poses[:, :, i])
             points, offsets, scores, tolerance = self.grasp_labels[obj_idx]
-            collision = self.collision_labels[scene][i] #(Np, V, A, D)
+            collision = self.collision_labels[scene][i] #(Np, V*A*D/8) uint8, empaquetado en bits
 
-            # remove invisible grasp points
+            # remove invisible grasp points. Se eligen primero los índices y solo después se copian las
+            # filas: antes se copiaba todo el subconjunto visible (cientos de MB por objeto) para
+            # quedarse luego con una cuarta parte. Misma distribución de muestreo, bastante más rápido.
             if self.remove_invisible:
                 visible_mask = remove_invisible_grasp_points(cloud_sampled[seg_sampled==obj_idx], points, poses[:,:,i], th=0.01)
-                points = points[visible_mask]
-                offsets = offsets[visible_mask]
-                scores = scores[visible_mask]
-                tolerance = tolerance[visible_mask]
-                collision = collision[visible_mask]
+                visible_inds = np.nonzero(visible_mask)[0]
+            else:
+                visible_inds = np.arange(len(points))
 
-            idxs = np.random.choice(len(points), min(max(int(len(points)/4),300),len(points)), replace=False)
+            n_vis = len(visible_inds)
+            idxs = visible_inds[np.random.choice(n_vis, min(max(int(n_vis/4),300),n_vis), replace=False)]
             grasp_points_list.append(points[idxs])
             grasp_offsets_list.append(offsets[idxs])
-            collision = collision[idxs].copy()
+            # desempaqueta solo las filas elegidas -> (n, V, A, D) bool
+            collision = np.unpackbits(collision[idxs], axis=1).astype(bool).reshape((len(idxs),) + scores.shape[1:])
             scores = scores[idxs].copy()
             scores[collision] = 0
             grasp_scores_list.append(scores)
@@ -254,7 +299,7 @@ def load_grasp_labels(root):
     for i, obj_name in enumerate(tqdm(obj_names, desc='Loading grasping labels...')):
         if i == 18: continue
         valid_obj_idxs.append(i + 1) #here align with label png
-        label = np.load(os.path.join(root, 'grasp_label', '{}_labels.npz'.format(str(i).zfill(3))))
+        label = np.load(find_grasp_label(root, '{}_labels.npz'.format(str(i).zfill(3))))
         tolerance = np.load(os.path.join(BASE_DIR, 'tolerance', '{}_tolerance.npy'.format(str(i).zfill(3))))
         grasp_labels[i + 1] = (label['points'].astype(np.float32), label['offsets'].astype(np.float32),
                                 label['scores'].astype(np.float32), tolerance)

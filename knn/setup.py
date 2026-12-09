@@ -27,7 +27,8 @@ def get_extensions():
     extra_compile_args = {"cxx": []}
     define_macros = []
 
-    if torch.cuda.is_available() and CUDA_HOME is not None:
+    # FORCE_CUDA=1 permite compilar la parte GPU aunque no haya GPU visible (p. ej. al construir la imagen)
+    if (torch.cuda.is_available() or os.environ.get('FORCE_CUDA', '0') == '1') and CUDA_HOME is not None:
         extension = CUDAExtension
         sources += source_cuda
         define_macros += [("WITH_CUDA", None)]

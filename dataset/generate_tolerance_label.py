@@ -21,7 +21,7 @@ parser.add_argument('--mu_thresh', type=float, default=0.55, help='Threshold of 
 parser.add_argument('--num_workers', type=int, default=50, help='Worker number[default: 50]')
 cfgs = parser.parse_args()
 
-save_path = 'tolerance'
+save_path = os.path.join(BASE_DIR, 'tolerance')  # siempre dataset/tolerance, da igual desde dónde se lance
 
 V = 300
 A = 12
@@ -31,7 +31,10 @@ radius_list = [0.001 * x for x in range(51)]
 def manager(obj_name, pool_size=8):
     # load models
     label_path = '{}_labels.npz'.format(obj_name)
-    label = np.load(os.path.join(cfgs.dataset_root, 'grasp_label', label_path))
+    lp = os.path.join(cfgs.dataset_root, 'grasp_label', label_path)
+    if not os.path.exists(lp):  # grasp_label/grasp_label/ (zip descomprimido)
+        lp = os.path.join(cfgs.dataset_root, 'grasp_label', 'grasp_label', label_path)
+    label = np.load(lp)
     points = label['points']
     scores = label['scores']
 
@@ -71,7 +74,7 @@ def manager(obj_name, pool_size=8):
 
     # save tolerance
     if not os.path.exists(save_path):
-        os.mkdir(save_path)
+        os.makedirs(save_path)
     saved_tolerance = [None for _ in range(len(points))]
     for i in range(len(points)):
         saved_tolerance[i] = tolerance[i]
