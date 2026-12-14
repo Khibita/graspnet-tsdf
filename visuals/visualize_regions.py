@@ -1,4 +1,4 @@
-""" Visor de regiones del TSDF para UNA semilla (comprobacion de la Tarea 3, version 2).
+""" Visor de regiones del TSDF para UNA semilla .
 
     Guarda tres nubes de puntos .ply, todas en el frame de la MESA (el mismo que el TSDF):
         ROJO     la nube M: las 1024 semillas que recibe ApproachNet (la nube N de 20000 puntos reducida con FPS)

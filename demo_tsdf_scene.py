@@ -2,11 +2,9 @@
 
     python demo_tsdf_scene.py                         # primera escena de work/graspnet_data
     python demo_tsdf_scene.py --scene scene_0003 --camera realsense
-    python demo_tsdf_scene.py --view_step 4           # más rápido: usa 1 de cada 4 vistas
-    python demo_tsdf_scene.py --no_vis                # sin ventana, solo guarda el .ply
+    python demo_tsdf_scene.py --view_step 4           # usa 1 de cada 4 vistas
 
     Frame de la mesa (cam0_wrt_table @ camera_poses[i]), malla coloreada.
-    Dependencias: numpy, scipy, pillow, open3d.
 """
 import os
 import time
@@ -16,8 +14,7 @@ import scipy.io as scio
 from PIL import Image
 import open3d as o3d
 
-DEFAULT_ROOT = '/workspace/work/graspnet_data'
-# misma zona que TSDFConfig (frame de la mesa): origen y tamaño en metros
+DEFAULT_ROOT = '/workspace/data/dataset'
 ORIGIN = np.array([-0.50, -0.55, -0.04]); SIZE = np.array([0.76, 0.72, 0.32])
 
 

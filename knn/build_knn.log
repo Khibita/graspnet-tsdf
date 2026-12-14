@@ -1,0 +1,138 @@
+running build_ext
+building 'knn_pytorch.knn_pytorch' extension
+creating /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build
+creating /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37
+creating /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work
+creating /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb
+creating /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682
+creating /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace
+creating /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline
+creating /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn
+creating /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src
+creating /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cpu
+creating /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cuda
+Emitting ninja build file /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/build.ninja...
+Compiling objects...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+[1/3] /usr/local/cuda/bin/nvcc -DWITH_CUDA -I/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src -I/opt/conda/lib/python3.7/site-packages/torch/include -I/opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include -I/opt/conda/lib/python3.7/site-packages/torch/include/TH -I/opt/conda/lib/python3.7/site-packages/torch/include/THC -I/usr/local/cuda/include -I/opt/conda/include/python3.7m -c -c /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cuda/knn.cu -o /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cuda/knn.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=knn_pytorch -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_75,code=sm_75 -gencode=arch=compute_37,code=sm_37 -std=c++14
+/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cuda/knn.cu(231): warning: variable "t_k_16x16" was declared but never referenced
+
+/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cuda/knn.cu(231): warning: variable "t_k_16x16" was declared but never referenced
+
+[2/3] c++ -MMD -MF /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cpu/knn_cpu.o.d -pthread -B /opt/conda/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -DWITH_CUDA -I/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src -I/opt/conda/lib/python3.7/site-packages/torch/include -I/opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include -I/opt/conda/lib/python3.7/site-packages/torch/include/TH -I/opt/conda/lib/python3.7/site-packages/torch/include/THC -I/usr/local/cuda/include -I/opt/conda/include/python3.7m -c -c /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cpu/knn_cpu.cpp -o /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cpu/knn_cpu.o -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=knn_pytorch -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++14
+cc1plus: warning: command line option ‘-Wstrict-prototypes’ is valid for C/ObjC but not for C++
+In file included from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/Parallel.h:149:0,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/utils.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/nn/cloneable.h:5,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/nn.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/all.h:7,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/extension.h:4,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cpu/vision.h:2,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cpu/knn_cpu.cpp:1:
+/opt/conda/lib/python3.7/site-packages/torch/include/ATen/ParallelOpenMP.h:84:0: warning: ignoring #pragma omp parallel [-Wunknown-pragmas]
+ #pragma omp parallel for if ((end - begin) >= grain_size)
+ 
+[3/3] c++ -MMD -MF /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.o.d -pthread -B /opt/conda/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -DWITH_CUDA -I/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src -I/opt/conda/lib/python3.7/site-packages/torch/include -I/opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include -I/opt/conda/lib/python3.7/site-packages/torch/include/TH -I/opt/conda/lib/python3.7/site-packages/torch/include/THC -I/usr/local/cuda/include -I/opt/conda/include/python3.7m -c -c /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.cpp -o /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.o -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=knn_pytorch -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++14
+cc1plus: warning: command line option ‘-Wstrict-prototypes’ is valid for C/ObjC but not for C++
+In file included from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/Parallel.h:149:0,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/utils.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/nn/cloneable.h:5,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/nn.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/all.h:7,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/extension.h:4,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cpu/vision.h:2,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/knn.h:2,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.cpp:1:
+/opt/conda/lib/python3.7/site-packages/torch/include/ATen/ParallelOpenMP.h:84:0: warning: ignoring #pragma omp parallel [-Wunknown-pragmas]
+ #pragma omp parallel for if ((end - begin) >= grain_size)
+ 
+In file included from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.cpp:1:0:
+/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/knn.h: In function ‘int knn(at::Tensor&, at::Tensor&, at::Tensor&)’:
+/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/knn.h:24:38: warning: ‘T* at::Tensor::data() const [with T = float]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+     float *ref_dev = ref.data<float>();
+                                      ^
+In file included from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/Tensor.h:3:0,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/Context.h:4,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/ATen.h:5,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/types.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader_options.h:4,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader/base.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader/stateful.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/all.h:4,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/extension.h:4,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cpu/vision.h:2,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/knn.h:2,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.cpp:1:
+/opt/conda/lib/python3.7/site-packages/torch/include/ATen/core/TensorBody.h:354:7: note: declared here
+   T * data() const {
+       ^~~~
+In file included from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.cpp:1:0:
+/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/knn.h:25:42: warning: ‘T* at::Tensor::data() const [with T = float]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+     float *query_dev = query.data<float>();
+                                          ^
+In file included from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/Tensor.h:3:0,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/Context.h:4,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/ATen.h:5,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/types.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader_options.h:4,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader/base.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader/stateful.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/all.h:4,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/extension.h:4,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cpu/vision.h:2,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/knn.h:2,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.cpp:1:
+/opt/conda/lib/python3.7/site-packages/torch/include/ATen/core/TensorBody.h:354:7: note: declared here
+   T * data() const {
+       ^~~~
+In file included from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.cpp:1:0:
+/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/knn.h:26:36: warning: ‘T* at::Tensor::data() const [with T = long int]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+     long *idx_dev = idx.data<long>();
+                                    ^
+In file included from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/Tensor.h:3:0,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/Context.h:4,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/ATen.h:5,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/types.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader_options.h:4,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader/base.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader/stateful.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/all.h:4,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/extension.h:4,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cpu/vision.h:2,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/knn.h:2,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.cpp:1:
+/opt/conda/lib/python3.7/site-packages/torch/include/ATen/core/TensorBody.h:354:7: note: declared here
+   T * data() const {
+       ^~~~
+In file included from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.cpp:1:0:
+/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/knn.h:31:16: warning: ‘at::DeprecatedTypeProperties& at::Tensor::type() const’ is deprecated: Tensor.type() is deprecated. Instead use Tensor.options(), which in many cases (e.g. in a constructor) is a drop-in replacement. If you were using data from type(), that is now available from Tensor itself, so instead of tensor.type().scalar_type(), use tensor.scalar_type() instead and instead of tensor.type().backend() use tensor.device(). [-Wdeprecated-declarations]
+   if (ref.type().is_cuda()) {
+                ^
+In file included from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/Tensor.h:3:0,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/Context.h:4,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/ATen/ATen.h:5,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/types.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader_options.h:4,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader/base.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader/stateful.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/data.h:3,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/csrc/api/include/torch/all.h:4,
+                 from /opt/conda/lib/python3.7/site-packages/torch/include/torch/extension.h:4,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cpu/vision.h:2,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/knn.h:2,
+                 from /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.cpp:1:
+/opt/conda/lib/python3.7/site-packages/torch/include/ATen/core/TensorBody.h:268:30: note: declared here
+   DeprecatedTypeProperties & type() const {
+                              ^~~~
+creating build/lib.linux-x86_64-cpython-37
+creating build/lib.linux-x86_64-cpython-37/knn_pytorch
+g++ -pthread -B /opt/conda/compiler_compat -Wl,--sysroot=/ -pthread -shared -B /opt/conda/compiler_compat -L/opt/conda/lib -Wl,-rpath=/opt/conda/lib -Wl,--no-as-needed -Wl,--sysroot=/ /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cpu/knn_cpu.o /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/cuda/knn.o /work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/build/temp.linux-x86_64-cpython-37/work/icb/dpr26682/graspnet-workspace/graspnet-baseline/knn/src/vision.o -L/opt/conda/lib/python3.7/site-packages/torch/lib -L/usr/local/cuda/lib64 -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o build/lib.linux-x86_64-cpython-37/knn_pytorch/knn_pytorch.cpython-37m-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-37/knn_pytorch/knn_pytorch.cpython-37m-x86_64-linux-gnu.so -> knn_pytorch
+error: could not create 'knn_pytorch/knn_pytorch.cpython-37m-x86_64-linux-gnu.so': No such file or directory
