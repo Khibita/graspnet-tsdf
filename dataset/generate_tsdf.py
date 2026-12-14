@@ -115,7 +115,9 @@ def job(args):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--dataset_root', required=True); ap.add_argument('--out_root', required=True)
+    #Directorios del dataset y de donde guardamos el tsdf , si se cambian pasalos como argumentos
+    ap.add_argument('--dataset_root', default="/workspace/data/dataset/"); ap.add_argument('--out_root', default="/workspace/data/tsdf/")
+
     ap.add_argument('--camera', default='realsense'); ap.add_argument('--scenes', default='0')
     ap.add_argument('--step', type=int, default=1); ap.add_argument('--voxel_size', type=float, default=0.004)
     ap.add_argument('--sdf_trunc', type=float, default=0.02)
