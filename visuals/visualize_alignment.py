@@ -1,13 +1,5 @@
 """ Tarea 2b: comprueba que la nube de entrada (N puntos) y el TSDF estan alineados.
 
-    Usa GraspNetDatasetV2, asi que nube, augmentation (A), T_cam2table y volumen son exactamente los que recibe el modelo.
-    La nube (frame de camara aumentado) se pasa a la mesa con T_cam2table y se dibuja junto a la superficie del TSDF
-    (extractor de Open3D). Colores:   AZUL = superficie del TSDF sin punto de la nube cerca
-                                      ROJO = punto de la nube sin superficie del TSDF cerca
-                                      MORADO = coinciden (a menos de --thr, 8 mm por defecto)
-    Si la alineacion es buena, casi todo lo que ve la nube sale morado. La superficie azul que queda es lo que el TSDF
-    conoce y esta vista no ve (otras camaras), y es normal.
-
     Ver una vista:
       python visualize_alignment.py --dataset_root ../../dataset --tsdf_root ../../tsdf --scene 0 --frame 0
       ... --augment --seed 3            # con la augmentation del entrenamiento
