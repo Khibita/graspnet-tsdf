@@ -10,22 +10,6 @@
     y preguntamos "que hay en q_j?": espacio libre, superficie, interior de un objeto o zona desconocida. Eso da, por
     semilla, un vector con 300 valores de tsdf (+ 300 de confianza), uno por direccion, en el mismo orden que view_score.
 
-    QUE ES CADA NUMERO
-    ------------------
-    Cada region (cada q_j) es el TSDF interpolado trilinealmente en ese punto (usa los 8 voxels vecinos) y da:
-        tsdf  en [-1, 1]  (0 superficie, > 0 espacio libre, < 0 interior)
-        conf  en [0, 1]   (peso de fusion / conf_max; distingue "superficie" de "zona no observada")
-
-    COMO ESTA GUARDADO EL VOLUMEN
-    -----------------------------
-    vol: (B, 2, Z, Y, X) con canales [w*tsdf, w] y w ya recortado a conf_max (lo hace generate_tsdf.py).
-    Se guarda w*tsdf (y no tsdf) para poder interpolar sin que los voxels sin observar (w = 0) contaminen el resultado:
-    se interpolan los dos canales y despues se divide:
-        a = interp(w*tsdf);  b = interp(w)
-        tsdf = a / (b + 1e-6)   (0 donde b < 1e-3)
-        conf = clamp(b / conf_max, 0, 1)
-    Fuera del volumen, el padding 'zeros' da b = 0 -> conf = 0.
-
     CONVENCION DE VOXELS (medida): el centro del voxel idx esta en origin + (idx + 0.5) * voxel_size.
     Con F.grid_sample(align_corners=False) el centro del pixel i esta en (2i+1)/N - 1, asi que la coordenada
     normalizada es 2 * ((p - origin) / voxel_size) / N - 1, coherente con esa convencion.
