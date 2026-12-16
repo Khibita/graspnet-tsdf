@@ -1,4 +1,4 @@
-""" Muestreador del TSDF por direccion de aproximacion (Tarea 3, version 2 de TSDF_INTEGRATION_PROMPT_v2.md).
+""" Muestreador del TSDF por direccion de aproximacion (Tarea 3).
 
     IDEA EN POCAS PALABRAS
     ----------------------
