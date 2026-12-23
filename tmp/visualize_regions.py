@@ -34,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(HERE)
 sys.path.append(os.path.join(HERE, '..', 'models'))
 from visualize_alignment import _Una, tsdf_mesh          # dataset restringido a una escena y malla del TSDF (Open3D)
-from tsdf_direction_sampler import TSDFDirectionSampler
+from tsdf_sampler import TSDFDirectionSampler
 
 RED, YELLOW, GREEN, BLUE = (0.9, 0.1, 0.1), (1.0, 0.85, 0.0), (0.1, 0.75, 0.2), (0.1, 0.2, 0.95)
 
@@ -85,12 +85,18 @@ def save_points(path, pts, color):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--dataset_root', required=True); ap.add_argument('--tsdf_root', required=True)
-    ap.add_argument('--camera', default='realsense'); ap.add_argument('--scene', type=int, default=0)
-    ap.add_argument('--frame', type=int, default=0)
-    ap.add_argument('--augment', action='store_true'); ap.add_argument('--aug_seed', type=int, default=0)
+    ap.add_argument('--dataset_root', default='/workspace/data/dataset/'); 
+    ap.add_argument('--tsdf_root', default='/workspace/data/tsdf/')
+    ap.add_argument('--camera', default='realsense'); 
+    ap.add_argument('--scene', type=int, default=0)
+    ap.add_argument('--frame', type=int, default=0, help='Indice de vista (0 a 255)')
+
+
+    ap.add_argument('--augment', action='store_true')
+    ap.add_argument('--aug_seed', type=int, default=0)
     ap.add_argument('--no_remove_outlier', action='store_true', help='por defecto como en train.py (remove_outlier=True)')
     ap.add_argument('--seed_idx', type=int, default=0, help='indice de la semilla entre las 1024 de la nube M')
+    
     ap.add_argument('--near', type=float, nargs=3, default=None, help='elige la semilla mas cercana a este punto (mesa, m)')
     ap.add_argument('--region_radius', type=float, default=0.02)
     ap.add_argument('--out_dir', default='../../align_out')
